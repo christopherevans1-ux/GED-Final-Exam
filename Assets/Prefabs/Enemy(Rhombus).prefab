@@ -113,7 +113,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &6312031999935663568
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -173,6 +173,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   enemyDead: 0
-  speed: 4
+  speed: 2
   rb: {fileID: 2564851227393315950}
   bc: {fileID: 6312031999935663568}

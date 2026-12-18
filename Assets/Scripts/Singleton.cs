@@ -1,5 +1,5 @@
 using UnityEngine;
-
+// Singleton is grabbed from in-class/slideshow example
 namespace Chapter.Singleton
 {
     public class Singleton<T> :
