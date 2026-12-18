@@ -12,10 +12,12 @@ public class Movement : MonoBehaviour
     public GameObject bullet;
     public int shootVeloc = 20;
     public int enemiesKilled = 0;
+    public int playerScore = 0;
+    public float respawmTimer = 0;
 
     public int maxPoolSize = 20;
     public int stackDefaultCapacity = 20;
-
+    //Object pooling is grabbed from GED Final Project
     public IObjectPool<Bullet> Pool
     {
         get
@@ -66,15 +68,8 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        shoot();
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            rb.velocity =new Vector2(-1 * speed,0);
-        }
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            rb.velocity = new Vector2(1 * speed, 0);
-        }
+        if (isDead == false) Alive();
+        if (isDead == true) Dead();
     }
 
 
@@ -85,6 +80,29 @@ public class Movement : MonoBehaviour
             //GameObject spawnedBullet = Instantiate(bullet, gameObject.transform.position, transform.rotation);
             var spawnedBullet = Pool.Get();
             spawnedBullet.GetComponent<Rigidbody2D>().AddForce(gameObject.transform.up * shootVeloc, ForceMode2D.Impulse);
+        }
+    }
+
+    public void Alive()
+    {
+        shoot();
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            rb.velocity = new Vector2(-1 * speed, 0);
+        }
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            rb.velocity = new Vector2(1 * speed, 0);
+        }
+    }
+
+    public void Dead()
+    {
+        respawmTimer += Time.deltaTime;
+
+        if(respawmTimer >= 4)
+        {
+            isDead = false;
         }
     }
 }

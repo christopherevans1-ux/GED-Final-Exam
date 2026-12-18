@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     public GameObject player;
     public bool enemyDead = false;
     public float speed = 1f;
+    public int scoreOnKill = 200;
     public Rigidbody2D rb;
     public BoxCollider2D bc;
     public WaveManager manager;
@@ -23,6 +24,7 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         Move();
+        //ScaleWithDificulty();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -30,7 +32,7 @@ public class Enemy : MonoBehaviour
         if(collision.gameObject.tag == "wall")
         {
             speed = -speed;
-            gameObject.transform.position -= new Vector3(0, 0.5f, 0);
+            gameObject.transform.position -= new Vector3(0, 1f, 0);
             Move();
         }
     }
@@ -40,13 +42,18 @@ public class Enemy : MonoBehaviour
         if(collision.tag == "bullet")
         {
             player.GetComponent<Movement>().enemiesKilled++;
+            player.GetComponent<Movement>().playerScore += scoreOnKill;
             Destroy(gameObject);
+        }
+        if(collision.gameObject == player)
+        {
+            player.GetComponent<Movement>().isDead = true;
         }
     }
 
     public void ScaleWithDificulty()
     {
-        if(manager.GetComponent<WaveManager>().waveCleared == true)
+        if(manager.GetComponent<WaveManager>().waveCleared == true && gameObject != null)
         {
             speed *= manager.GetComponent<WaveManager>().dificulty;
         }
@@ -54,7 +61,7 @@ public class Enemy : MonoBehaviour
 
     public void Move()
     {
-        if (enemyDead == false)
+        if (gameObject != null)
         {
             rb.velocity = new Vector2(speed, rb.velocity.y);
             if (rb.velocity.magnitude > speed)

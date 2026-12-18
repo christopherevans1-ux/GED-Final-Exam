@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 namespace Chapter.Singleton
 {
     public class WaveManager : Singleton<WaveManager>
@@ -13,10 +14,12 @@ namespace Chapter.Singleton
         public EnemySpawner spawner;
         public float timer = 0;
         public bool waveCleared = false;
+        public TMP_Text scoreText;
+        public int oldScore = 0;
         // Start is called before the first frame update
         void Start()
         {
-
+            scoreText.text = ("Score: 0");
         }
 
         // Update is called once per frame
@@ -26,7 +29,11 @@ namespace Chapter.Singleton
             {
                 SpawnWave();
             }
-            ManageWave();
+            if(waveCleared == true)
+            {
+                currentEnemyCount = 0;
+            }
+            updateScore();
         }
 
         public void SpawnWave()
@@ -62,6 +69,14 @@ namespace Chapter.Singleton
                 initialWaveSpawnNum += 2;
                 dificulty += 1.15f;
                 waveCleared = false;
+            }
+        }
+
+        public void updateScore()
+        {
+            if(oldScore != player.GetComponent<Movement>().playerScore) // dirty flag
+            {
+                scoreText.text = ("Score: " + player.GetComponent<Movement>().playerScore);
             }
         }
     }
